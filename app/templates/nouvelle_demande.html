@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="two">
+<form method="post" class="card form">
+  <h1>Nouvelle demande de réservation</h1>
+  <p class="muted">Votre demande sera étudiée par un administrateur.</p>
+  <div class="row">
+    <label class="grow">Salle<select name="salle_id" required>
+      {% for s in salles %}<option value="{{ s.id }}" {{ 'selected' if f.get('salle_id')|string==s.id|string }}>{{ s.nom }} · {{ s.capacite }} places</option>{% endfor %}</select></label>
+    <label>Date<input type="date" name="date" required value="{{ f.get('date','') }}"></label>
+  </div>
+  <div class="row">
+    <label class="grow">Heure de début<input type="time" name="debut" required value="{{ f.get('debut','') }}"></label>
+    <label class="grow">Heure de fin<input type="time" name="fin" required value="{{ f.get('fin','') }}"></label>
+    <label class="grow">Participants<input type="number" name="participants" min="1" required value="{{ f.get('participants','') }}"></label>
+  </div>
+  <label>Motif<input name="motif" required value="{{ f.get('motif','') }}" placeholder="Réunion du club…"></label>
+  <div class="actions"><a class="btn ghost" href="{{ url_for('disponibilites.index') }}">Annuler</a><button class="btn">Soumettre la demande</button></div>
+</form>
+<aside class="card info">
+  <h3>Règles de réservation</h3>
+  <ul><li>Durée maximale : 2 h</li><li>De 24 h à 14 jours à l'avance</li><li>Maximum 3 réservations actives</li><li>Sans réponse sous 48 h, la demande expire</li></ul>
+</aside>
+</div>
+{% endblock %}

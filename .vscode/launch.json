@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Lancer l'appli",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run.py",
+      "cwd": "${workspaceFolder}",
+      "jinja": true
+    },
+    {
+      "name": "Réinitialiser les données",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/init_data.py",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

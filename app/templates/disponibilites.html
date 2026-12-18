@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="head">
+  <div><h1>Disponibilités des salles</h1><p class="muted">Cliquez sur un créneau libre pour faire une demande</p></div>
+  {% if not current_user.est_admin %}<a class="btn" href="{{ url_for('reservations.nouvelle') }}">+ Nouvelle demande</a>{% endif %}
+</div>
+<form class="card filters" method="get">
+  <label>Date<input type="date" name="date" value="{{ jour.isoformat() }}"></label>
+  <label>Type de salle<select name="type"><option value="">Toutes</option>
+    {% for t in types %}<option value="{{ t.value }}" {{ 'selected' if filtres.get('type')==t.value }}>{{ t.value }}</option>{% endfor %}</select></label>
+  <label>Capacité min.<input type="number" name="capacite" min="0" value="{{ filtres.get('capacite','') }}"></label>
+  <label>Équipement<input name="equipement" value="{{ filtres.get('equipement','') }}" placeholder="Projecteur"></label>
+  <button class="btn alt">Filtrer</button>
+</form>
+<table class="card grid">
+  <thead><tr><th>Salle</th>{% for a,b in creneaux %}<th>{{ '%02d:00 – %02d:00'|format(a,b) }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for s in salles %}
+    <tr><td><b>{{ s.nom }}</b><div class="muted small">{{ s.type.value }} · {{ s.capacite }} places</div></td>
+    {% for a,b in creneaux %}{% set st = grille[s.id][(a,b)] %}
+      <td>{% if st is none %}
+        {% if current_user.est_admin %}<span class="cell L">Libre</span>{% else %}
+        <a class="cell L" href="{{ url_for('reservations.nouvelle', salle_id=s.id, date=jour.isoformat(), debut='%02d:00'|format(a), fin='%02d:00'|format(b)) }}">Libre</a>{% endif %}
+      {% elif st.value == 'VALIDEE' %}<span class="cell O">Occupée</span>
+      {% else %}<span class="cell A">En attente</span>{% endif %}</td>
+    {% endfor %}</tr>
+  {% else %}<tr><td colspan="99" class="muted">Aucune salle ne correspond aux filtres.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

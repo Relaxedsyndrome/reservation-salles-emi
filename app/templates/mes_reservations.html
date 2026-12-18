@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge %}
+{% block content %}
+<h1>Mes réservations</h1>
+<table class="card table">
+  <thead><tr><th>#</th><th>Salle</th><th>Date & horaire</th><th>Motif</th><th>Statut</th><th></th></tr></thead>
+  <tbody>
+  {% for r in resas %}
+  <tr><td>{{ r.id }}</td><td>{{ salles[r.salle_id].nom if r.salle_id in salles else '?' }}</td>
+    <td>{{ r.debut.strftime('%d/%m/%Y · %H:%M') }}–{{ r.fin.strftime('%H:%M') }}</td>
+    <td>{{ r.motif }}{% if r.motif_refus %}<div class="muted small">Refus : {{ r.motif_refus }}</div>{% endif %}</td>
+    <td>{{ badge(r.statut) }}</td>
+    <td>{% if r.est_active %}<form method="post" action="{{ url_for('reservations.annuler', rid=r.id) }}"><button class="btn sm danger">Annuler</button></form>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="6" class="muted">Aucune réservation.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

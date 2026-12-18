@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="two">
+<div>
+  <div class="head"><h1>Gestion des salles</h1><a class="btn" href="{{ url_for('admin.salles') }}">+ Ajouter une salle</a></div>
+  <table class="card table">
+    <thead><tr><th>Salle</th><th>Type</th><th>Capacité</th><th>Équipements</th><th>Statut</th><th></th></tr></thead>
+    <tbody>{% for s in salles %}
+      <tr><td><b>{{ s.nom }}</b></td><td class="small">{{ s.type.value }}</td><td>{{ s.capacite }}</td>
+      <td>{{ s.equipements|join(', ') }}</td>
+      <td>{% if s.active %}<span class="badge L">Active</span>{% else %}<span class="badge C">Inactive</span>{% endif %}</td>
+      <td><a href="{{ url_for('admin.salles', edit=s.id) }}">Modifier</a></td></tr>
+    {% endfor %}</tbody>
+  </table>
+</div>
+<form method="post" class="card form side">
+  <h3>{{ 'Modifier la salle' if edit else 'Nouvelle salle' }}</h3>
+  {% if edit %}<input type="hidden" name="id" value="{{ edit.id }}">{% endif %}
+  <label>Nom<input name="nom" required value="{{ edit.nom if edit }}"></label>
+  <label>Type<select name="type">{% for t in types %}<option {{ 'selected' if edit and edit.type==t }}>{{ t.value }}</option>{% endfor %}</select></label>
+  <label>Capacité<input type="number" name="capacite" min="1" required value="{{ edit.capacite if edit }}"></label>
+  <label>Équipements (séparés par des virgules)<input name="equipements" value="{{ edit.equipements|join(', ') if edit }}"></label>
+  <label class="check"><input type="checkbox" name="active" {{ 'checked' if not edit or edit.active }}> Salle active (réservable)</label>
+  <button class="btn">Enregistrer</button>
+</form>
+</div>
+{% endblock %}

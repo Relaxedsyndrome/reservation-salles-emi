@@ -1,0 +1,5 @@
+{% macro badge(statut) -%}
+  {% set m = {'EN_ATTENTE':('En attente','A'),'VALIDEE':('Validée','L'),'REFUSEE':('Refusée','O'),'EXPIREE':('Expirée','C'),'ANNULEE':('Annulée','C')} %}
+  {% set v = m.get(statut.value if statut.value is defined else statut, (statut,'C')) %}
+  <span class="badge {{ v[1] }}">{{ v[0] }}</span>
+{%- endmacro %}

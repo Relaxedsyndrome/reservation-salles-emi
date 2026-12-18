@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main_class %}center{% endblock %}
+{% block content %}
+<form method="post" class="card login">
+  <div class="logo">EMI</div>
+  <h1>Réservation de salles</h1>
+  <p class="muted">Connectez-vous à votre espace</p>
+  <label>Email<input type="email" name="email" required placeholder="prenom.nom@emi.ac.ma"></label>
+  <label>Mot de passe<input type="password" name="mot_de_passe" required></label>
+  <button class="btn">Se connecter</button>
+  <p class="muted small">Vous serez redirigé vers l'espace correspondant à votre rôle.</p>
+</form>
+{% endblock %}

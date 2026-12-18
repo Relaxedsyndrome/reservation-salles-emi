@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="head"><div><h1>Demandes en attente</h1><p class="muted">{{ demandes|length }} demande(s) · expiration automatique après 48 h</p></div></div>
+<table class="card table">
+  <thead><tr><th>Demandeur</th><th>Salle</th><th>Date & horaire</th><th>Motif</th><th>Conflit</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for r in demandes %}{% set u = users[r.utilisateur_id] %}
+  <tr><td><b>{{ u.nom_complet if u else '?' }}</b><div class="muted small">{{ u.club or u.role.value|lower if u }}</div></td>
+    <td>{{ salles[r.salle_id].nom }}</td>
+    <td>{{ r.debut.strftime('%d/%m · %H:%M') }}–{{ r.fin.strftime('%H:%M') }}</td>
+    <td>{{ r.motif }}</td>
+    <td>{% if conflits[r.id] %}<span class="badge O">Conflit</span>{% else %}<span class="badge L">Aucun</span>{% endif %}</td>
+    <td class="acts">
+      <form method="post" action="{{ url_for('admin.valider', rid=r.id) }}"><button class="btn sm ok">Valider</button></form>
+      <form method="post" action="{{ url_for('admin.refuser', rid=r.id) }}" class="inline">
+        <input name="motif" placeholder="Motif du refus" required><button class="btn sm danger">Refuser</button></form>
+    </td></tr>
+  {% else %}<tr><td colspan="6" class="muted">Aucune demande en attente.</td></tr>{% endfor %}
+  </tbody>
+</table>
+<div class="flash warn">Refuser exige un motif, notifié au demandeur. Valider refuse automatiquement les demandes en conflit.</div>
+{% endblock %}

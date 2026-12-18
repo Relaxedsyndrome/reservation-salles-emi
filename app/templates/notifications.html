@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Notifications</h1>
+<div class="card list">
+{% for n in notifs %}
+  <div class="item {{ '' if n.lue else 'unread' }}"><span>{{ n.message }}</span><span class="muted small">{{ n.cree_le.strftime('%d/%m %H:%M') }}</span></div>
+{% else %}<div class="item muted">Aucune notification.</div>{% endfor %}
+</div>
+{% endblock %}
